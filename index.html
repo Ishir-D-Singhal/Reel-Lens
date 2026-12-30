@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="ui/look.css">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="index.js"></script>
+<script type="module" src="hero.js"></script>
 <div class="sunny">
   <header class="wrap top"><a class="brand" href="./"><img src="icons/icon.svg" alt="">Reel Lens</a><nav><a href="#download">Download</a></nav></header>
   <section class="wrap hero">
@@ -20,12 +21,36 @@
       <p class="lead">Share a reel or Short to Reel Lens. You get a short prompt with the technique it teaches, ready to paste into any AI.</p>
       <div class="row"><a class="button solid" href="#download">Download the app</a></div>
     </div>
-    <figure class="stage" aria-label="An example: a reel of a card flipping open, and the prompt it becomes.">
-      <div class="reel" aria-hidden="true"><div class="seg"><i></i><i></i><i></i></div>
-        <div class="flip"><div><b><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b><b><i></i><i></i><i></i></b></div></div>
-        <p class="said">flip it at the halfway point</p></div>
-      <div class="out"><b>Build a card that flips open:</b><span>Turn it around its vertical centre.</span><span>Swap front for back halfway.</span><span>Ease out, so it lands softly.</span></div>
-    </figure>
+    <div class="demo" id="demo" role="group" aria-label="An example: one reel, from sharing it to what an AI builds with it">
+      <div class="phone">
+        <div class="scene watch on">
+          <span class="like" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <p class="said">Make it overshoot, then settle</p>
+          <div class="side" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 4.500 14.600L20 20l-1.100-4A8 8 0 0 0 12 4z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+          <span class="played" aria-hidden="true"></span>
+          <div class="share"><b>Share to</b>
+            <div><span><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i>Messages</span><span class="us"><i><img src="icons/icon.svg" alt=""></i>Reel Lens</span><span><i><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></i>More</span></div></div>
+          <u class="tap"></u>
+        </div>
+        <div class="scene made" inert>
+          <div class="head"><b>Like button that pops</b><span>0:21</span></div>
+          <div class="body">
+            <span class="copy"><span>Copy prompt</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Copied</span></span>
+            <span class="send">Send to an app</span>
+            <div class="prompt"><p>Build a like button that pops when tapped:</p><p>1. Shrink the heart to 80% first.</p><p>2. Spring it up to 120%, then settle at 100%.</p><p>3. Fill it in as it grows.</p><p>4. Send eight dots outwards and fade them.</p></div>
+            <div class="wait"><em></em><b>Watching the reel</b></div>
+          </div>
+          <u class="tap"></u>
+        </div>
+        <div class="scene built" inert>
+          <b class="who">Your AI</b>
+          <p class="mine">Build a like button that pops when tapped: 1. Shrink the heart to 80% first. 2. Spring it up to 120%...</p>
+          <div class="reply"><p>Done. Tap it:</p>
+            <button type="button" class="try auto" aria-label="Like button made from the reel. Tap to try it."><span class="like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
+        </div>
+      </div>
+      <div class="tabs"><button type="button" aria-pressed="true">Share a reel</button><button type="button" aria-pressed="false">Copy the prompt</button><button type="button" aria-pressed="false">Your AI builds it</button></div>
+    </div>
   </section>
 </div>
 <main>
@@ -42,7 +67,7 @@
     <h2>Download Reel Lens</h2>
     <div class="gets">
       <div><h3>Android</h3><p>Share straight from Instagram or YouTube. Needs Android 9 or newer.</p><a class="button solid" id="apk" href="#">Download for Android</a>
-        <p class="soft">About 206 MB. It is not from the Play Store, so Android asks you to allow the install.</p></div>
+        <p class="soft">About 121 MB. It is not from the Play Store, so Android asks you to allow the install.</p></div>
       <div><h3>Windows</h3><p>Paste links or drop in video files. It also makes storyboards and PDFs.</p><a class="button" id="windows" href="#">Download for Windows</a>
         <p class="soft">For Windows 10 or newer. Install <a href="https://www.python.org/downloads/" rel="noreferrer">Python 3.11</a> and <a href="https://ffmpeg.org/download.html" rel="noreferrer">ffmpeg</a> first, unzip, then open start.bat.</p></div>
     </div>

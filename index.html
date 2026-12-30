@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<title>Reel Lens: turn a reel into a prompt</title>
+<meta name="description" content="Share a reel or Short to Reel Lens and get a short prompt your AI can use.">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="index.js"></script>
+<header class="wrap top"><a class="brand" href="./"><img src="icons/icon.svg" alt="">Reel Lens</a><nav><a href="#download">Download</a><a href="account.html" id="enter">Sign in</a></nav></header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Show your AI what happens in a video.</h1>
+      <p class="lead">Share a reel or Short to Reel Lens. You get a short prompt with the technique it teaches, ready to paste into any AI.</p>
+      <div class="go"><a class="button solid" href="#download">Download the app</a><a href="#join-in">Create an account</a></div>
+    </div>
+    <figure class="demo">
+      <svg viewBox="0 -14 608 248" role="img" aria-label="Four frames of a card turning over. The frame where it is side-on is circled in red."><path fill="none" stroke="#17191c" stroke-width="2" d="M1 1h138v218H1z"/><path fill="#17191c" stroke="#17191c" stroke-width="2" d="M26.0 60h88v100h-88z"/><path fill="none" stroke="#17191c" stroke-width="2" d="M157 1h138v218H157z"/><path fill="#17191c" stroke="#17191c" stroke-width="2" d="M204.0 60h44v100h-44z"/><path fill="none" stroke="#17191c" stroke-width="2" d="M313 1h138v218H313z"/><path fill="#17191c" stroke="#17191c" stroke-width="2" d="M378.0 60h8v100h-8z"/><path fill="none" stroke="#17191c" stroke-width="2" d="M469 1h138v218H469z"/><path fill="#fbfbfa" stroke="#17191c" stroke-width="2" d="M494.0 60h88v100h-88z"/><path stroke="#17191c" stroke-width="4" d="M508 88h60M508 104h60M508 120h36"/><path class="mark" pathLength="1" fill="none" stroke="#b4231a" stroke-width="6" stroke-linecap="round" d="M396 -6C322 -12 306 50 306 108s14 120 76 120 78-62 78-118S444 2 366 2"/></svg>
+      <div class="script">
+        <p>Build a card that flips open like this:</p>
+        <ul><li>Turn it around its vertical centre, not its edge.</li><li>Swap front for back halfway, when it is side-on.</li><li>Ease out, so it lands softly.</li></ul>
+        <p>Apply this to what we are working on.</p>
+      </div>
+      <figcaption class="quiet">An example: the frames, and the prompt they become.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap band split">
+    <h2>From saved reel to finished prompt</h2>
+    <ol class="steps">
+      <li><div><h3>Share the reel</h3><p class="quiet">On your phone, tap Share and choose Reel Lens. On your computer, paste the link.</p></div></li>
+      <li><div><h3>Let it watch</h3><p class="quiet">With your own free Gemini key, it keeps the technique and drops the captions, profiles and filler. Without a key, it writes out everything said and shown.</p></div></li>
+      <li><div><h3>Paste it into your AI</h3><p class="quiet">Claude, ChatGPT, Gemini or any other. It is plain text, so there is nothing to attach.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap band split" id="join-in">
+    <div class="stack"><h2>All your videos, on every device</h2>
+      <p>With a free account, a reel you share from your phone is waiting on your computer, and the other way round.</p>
+      <p class="quiet">Your prompts, links and cover pictures sync. The videos themselves are not uploaded to your account. You can also use Reel Lens without one.</p></div>
+    <div>
+      <form id="join" hidden>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label><span>Password <small>(8 characters or more)</small></span><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+        <p class="bad" role="alert"></p>
+        <div class="go"><button class="solid">Create account</button><a href="account.html">I have an account</a></div>
+        <p class="quiet">What is stored is on the <a href="privacy.html">privacy page</a>.</p>
+      </form>
+      <div id="sent" class="stack" tabindex="-1" hidden><h3>Check your email</h3><p>We sent a link to <b id="sentTo"></b>. Open it to finish, then sign in to the app with the same email and password.</p><p class="quiet">Nothing there? Look in spam. If you already have an account, <a href="account.html">sign in</a> instead.</p></div>
+      <p id="soon" hidden>Accounts are not open yet. The app works without one.</p>
+    </div>
+  </section>
+
+  <section class="wrap band stack" id="download">
+    <h2>Download Reel Lens</h2>
+    <div class="gets">
+      <div><h3>Android</h3><p>Share straight from Instagram or YouTube. Needs Android 9 or newer.</p><a class="button solid" id="apk" href="#">Download for Android</a>
+        <p class="quiet">About 206 MB. It is not from the Play Store, so Android asks you to allow the install.</p></div>
+      <div><h3>Windows</h3><p>Paste links or drop in video files. It also makes storyboards and PDFs.</p><a class="button" id="windows" href="#">Download for Windows</a>
+        <p class="quiet">For Windows 10 or newer. Install <a href="https://www.python.org/downloads/" rel="noreferrer">Python 3.11</a> and <a href="https://ffmpeg.org/download.html" rel="noreferrer">ffmpeg</a> first, unzip, then open start.bat.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap quiet"><p>Reel Lens is independent and not connected with Instagram, YouTube or Google.</p><a href="privacy.html">Privacy</a></footer>
+</html>

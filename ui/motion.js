@@ -162,6 +162,26 @@ export function copyButton(button, words, text) {
   };
 }
 
+/** Asks before something is removed. act() does it, and may throw an Error whose message is shown. */
+export function ask({title, text, yes, act}) {
+  const e = html('<dialog class="small ask" aria-labelledby="askTitle" aria-describedby="askText"><div class="sheet"><h2 id="askTitle"></h2><p id="askText"></p><p class="bad" role="alert"></p><div class="choice"><button type="button" autofocus>Keep it</button><button type="button" class="solid"></button></div></div></dialog>');
+  const [keep, go] = e.querySelectorAll("button"), bad = e.querySelector(".bad");
+  e.querySelector("h2").textContent = title;
+  e.querySelector("#askText").textContent = text;
+  go.textContent = yes;
+  keep.onclick = () => e.close();
+  e.onclick = x => { if (x.target === e && !go.disabled) e.close(); };
+  e.oncancel = x => { if (go.disabled) x.preventDefault(); };
+  e.onclose = () => e.remove();
+  go.onclick = async () => {
+    go.disabled = keep.disabled = true; bad.textContent = "";
+    try { await act(); e.close(); }
+    catch (x) { bad.textContent = x.message; go.disabled = keep.disabled = false; }
+  };
+  document.body.append(e);
+  e.showModal();
+}
+
 /** A reel tile. cover is a picture address or "". */
 export function tile({title, time, by, note, cover}) {
   const e = html('<button class="tile"><i><small></small></i><b></b><span></span></button>');

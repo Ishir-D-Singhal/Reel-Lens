@@ -70,8 +70,27 @@ dialog[open]::backdrop{animation:fade .3s}
 .sheet{padding:32px 36px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .title{display:flex;justify-content:space-between;gap:24px;align-items:start}
 .title h2{overflow-wrap:anywhere}
+.title>button{flex:none}
 .group{display:grid;gap:14px}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mist);border-radius:18px;padding:20px 22px;max-height:46vh;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+
+/* The one question the app asks: before something is removed. Two equal buttons, the safe one first. */
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ask .sheet{gap:18px}
+.ask h2{font-size:25px;overflow-wrap:anywhere}
+
+/* A closed row that opens to show more */
+.fold{interpolate-size:allow-keywords;border-block:1px solid var(--line)}
+.fold summary{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px 0;cursor:pointer;list-style:none;border-radius:4px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary>span{display:grid;gap:2px}
+.fold summary b{font-size:18px;font-weight:600;line-height:1.35}
+.fold summary:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.fold summary svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--spring)}
+.fold[open] summary svg{transform:rotate(180deg)}
+.fold::details-content{height:0;overflow:clip;transition:height .4s var(--out),content-visibility .4s allow-discrete}
+.fold[open]::details-content{height:auto}
+.fold .inside{display:grid;gap:26px;padding:6px 0 28px}
 
 /* ---- motion ---- */
 .edge{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .7s}
@@ -117,5 +136,5 @@ pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mi
 .genie{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 .genie::before{content:"";position:absolute;inset:0;background:rgb(16 32 58/.72);animation:fade .35s reverse forwards}
 .genie>div{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;background:var(--white);will-change:transform}
-@media(max-width:820px){.wrap{padding-inline:20px}.sheet{padding:24px 20px 32px}.title{gap:14px}.shelf .row{flex-wrap:wrap}}
+@media(max-width:820px){.wrap{padding-inline:20px}.group>.title{flex-wrap:wrap}.sheet{padding:24px 20px 32px}.title{gap:14px}.shelf .row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.edge::before{opacity:.7}}

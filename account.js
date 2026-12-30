@@ -1,5 +1,5 @@
 import {ready, account, signIn, signOut, forgot, newPassword, deleteAccount, videos, removeVideo, written, fromEmail, onSubmit, Problem} from "./cloud.js";
-import {glow, odometer, stagger, genie, finder, copyButton, tile, clock} from "./ui/motion.js";
+import {glow, odometer, stagger, genie, finder, copyButton, ask, tile, clock} from "./ui/motion.js";
 const $ = id => document.getElementById(id);
 const views = ["signIn", "forgot", "renew", "home", "soon"];
 const go = view => { for (const v of views) $(v).hidden = v !== view; $("say").textContent = ""; document.querySelector(`#${view} input`)?.focus(); };
@@ -36,7 +36,6 @@ function show(v, from) {
   $("text").textContent = written(v);
   $("watch").hidden = !/^https?:\/\//.test(v.source);
   $("watch").href = $("watch").hidden ? "" : v.source;
-  $("detailBad").textContent = "";
   $("detail").showModal();
 }
 copyButton($("copy"), "Copy prompt", () => $("text").textContent);
@@ -49,10 +48,12 @@ const away = () => $("detail").open && genie($("detail"), current.from.firstChil
 $("close").onclick = away;
 $("detail").oncancel = e => { e.preventDefault(); away(); };
 $("detail").onclick = e => { if (e.target === $("detail")) away(); };
-$("remove").onclick = async () => {
-  if (!confirm("Remove this video from your account and your other devices? The computer that made it keeps its own copy.")) return;
-  try { await removeVideo(current.id); $("detail").close(); home(); } catch (e) { $("detailBad").textContent = e.message; }
-};
+$("remove").onclick = () => ask({
+  title: `Remove \u201c${current.title || "Untitled video"}\u201d?`,
+  text: "It leaves your account and all your devices. A computer that made it keeps its own copy.",
+  yes: "Remove",
+  act: async () => { await removeVideo(current.id); $("detail").close(); home(); },
+});
 
 onSubmit($("signIn"), async ({email, password}) => { await signIn(email.trim(), password); $("signIn").reset(); await home(); });
 onSubmit($("forgot"), async ({email}) => { await forgot(email.trim()); go("signIn"); $("say").textContent = "If that email has an account, a reset link is on its way."; });

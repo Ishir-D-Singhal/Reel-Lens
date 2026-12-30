@@ -48,14 +48,13 @@
 <dialog id="detail" aria-labelledby="dTitle"><div class="sheet">
   <div class="title"><div><h2 id="dTitle"></h2><p class="soft" id="dMeta"></p></div><button class="plain" id="close">Close</button></div>
   <pre id="text" tabindex="0"></pre>
-  <p class="bad" id="detailBad" role="alert"></p>
   <div class="row"><button class="solid" id="copy">Copy prompt</button><a id="watch" target="_blank" rel="noreferrer">Watch the original</a><button class="plain" id="remove">Remove from your account</button></div>
 </div></dialog>
 <dialog id="eraseDialog" class="small" aria-labelledby="eTitle"><div class="sheet">
   <h2 id="eTitle">Delete your account?</h2>
   <p>This permanently deletes your account and every video saved in it. Prompts already on your computer or phone stay there. It cannot be undone.</p>
   <form id="eraseForm"><label>Type your email to confirm<input name="email" type="email" autocomplete="off" required></label><p class="bad" role="alert"></p>
-  <div class="row"><button class="solid">Delete account</button><button type="button" class="plain" id="eraseNo">Keep it</button></div></form>
+  <div class="choice"><button type="button" id="eraseNo">Keep it</button><button class="solid">Delete account</button></div></form>
 </div></dialog>
 <footer class="wrap soft"><p>Reel Lens is independent and not connected with Instagram, YouTube or Google.</p><a href="privacy.html">Privacy</a></footer>
 </html>

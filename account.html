@@ -1,60 +1,9 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
-<title>Your reels: Reel Lens</title>
-<meta name="description" content="Sign in to see your saved videos and prompts.">
-<link rel="icon" href="icons/favicon.ico" sizes="32x32">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#ffd23f">
-<link rel="stylesheet" href="ui/look.css">
-<link rel="stylesheet" href="style.css">
+<title>Reel Lens</title>
+<!-- Accounts were removed. This replaces the old page, so old links lead to the home page. -->
 <meta name="robots" content="noindex">
-<script type="module" src="account.js"></script>
-<header class="wrap top"><a class="brand" href="./"><img src="icons/icon.svg" alt="">Reel Lens</a><nav><a href="./#download">Download</a></nav></header>
-<main class="wrap page">
-  <p id="say" role="status" class="lead"></p>
-  <form id="signIn" hidden>
-    <h1>Sign in</h1>
-    <label>Email<input name="email" type="email" autocomplete="email" required></label>
-    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-    <p class="bad" role="alert"></p>
-    <div class="row"><button class="solid">Sign in</button><button type="button" class="plain" id="toForgot">Forgot password</button></div>
-    <p>New here? <a href="./#join-in">Create an account</a></p>
-  </form>
-  <form id="forgot" hidden>
-    <h1>Reset your password</h1>
-    <label>Email<input name="email" type="email" autocomplete="email" required></label>
-    <p class="bad" role="alert"></p>
-    <div class="row"><button class="solid">Email me a link</button><button type="button" class="plain" id="toSignIn">Back to sign in</button></div>
-  </form>
-  <form id="renew" hidden>
-    <h1>Choose a new password</h1>
-    <label><span>New password <small>(8 characters or more)</small></span><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
-    <p class="bad" role="alert"></p>
-    <div class="row"><button class="solid">Save password</button></div>
-  </form>
-  <section id="home" class="stack" hidden>
-    <div class="shelf"><h1>Your reels <span class="count"><span id="count"></span></span></h1><div id="find" role="search" hidden></div></div>
-    <p class="soft">Signed in as <span id="who"></span></p>
-    <p id="state" role="status"></p>
-    <div id="videos" class="tiles"></div>
-    <div class="settings row"><button class="plain" id="leave">Sign out</button><button class="plain" id="change">Change password</button><button class="plain" id="erase">Delete account</button></div>
-  </section>
-  <p id="soon" hidden>Accounts are not open yet. The app works without one.</p>
-</main>
-<dialog id="detail" aria-labelledby="dTitle"><div class="sheet">
-  <div class="title"><div><h2 id="dTitle"></h2><p class="soft" id="dMeta"></p></div><button class="plain" id="close">Close</button></div>
-  <pre id="text" tabindex="0"></pre>
-  <div class="row"><button class="solid" id="copy">Copy prompt</button><a id="watch" target="_blank" rel="noreferrer">Watch the original</a><button class="plain" id="remove">Remove from your account</button></div>
-</div></dialog>
-<dialog id="eraseDialog" class="small" aria-labelledby="eTitle"><div class="sheet">
-  <h2 id="eTitle">Delete your account?</h2>
-  <p>This permanently deletes your account and every video saved in it. Prompts already on your computer or phone stay there. It cannot be undone.</p>
-  <form id="eraseForm"><label>Type your email to confirm<input name="email" type="email" autocomplete="off" required></label><p class="bad" role="alert"></p>
-  <div class="choice"><button type="button" id="eraseNo">Keep it</button><button class="solid">Delete account</button></div></form>
-</div></dialog>
-<footer class="wrap soft"><p>Reel Lens is independent and not connected with Instagram, YouTube or Google.</p><a href="privacy.html">Privacy</a></footer>
+<meta http-equiv="refresh" content="0; url=./">
+<p><a href="./">Go to Reel Lens</a></p>
 </html>

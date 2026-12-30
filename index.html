@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Reel Lens: turn a reel into a prompt</title>
 <meta name="description" content="Share a reel or Short to Reel Lens and get a short prompt your AI can use.">
 <link rel="icon" href="icons/favicon.ico" sizes="32x32">
@@ -13,12 +13,12 @@
 <link rel="stylesheet" href="style.css">
 <script type="module" src="index.js"></script>
 <div class="sunny">
-  <header class="wrap top"><a class="brand" href="./"><img src="icons/icon.svg" alt="">Reel Lens</a><nav><a href="#download">Download</a><a href="account.html" id="enter">Sign in</a></nav></header>
+  <header class="wrap top"><a class="brand" href="./"><img src="icons/icon.svg" alt="">Reel Lens</a><nav><a href="#download">Download</a></nav></header>
   <section class="wrap hero">
     <div>
       <h1>Your AI should <span class="mark">see<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M3 8C28 2 66 2 97 6"/></svg></span> this reel.</h1>
       <p class="lead">Share a reel or Short to Reel Lens. You get a short prompt with the technique it teaches, ready to paste into any AI.</p>
-      <div class="row"><a class="button solid" href="#download">Download the app</a><a href="#join-in"><b>Create an account</b></a></div>
+      <div class="row"><a class="button solid" href="#download">Download the app</a></div>
     </div>
     <figure class="stage" aria-label="An example: a reel of a card flipping open, and the prompt it becomes.">
       <div class="reel" aria-hidden="true"><div class="seg"><i></i><i></i><i></i></div>
@@ -38,24 +38,7 @@
     </ol>
   </section>
 
-  <div class="sunny"><section class="wrap band split" id="join-in">
-    <div class="stack"><h2>All your reels, on every device</h2>
-      <p>With a free account, a reel you share from your phone is waiting on your computer, and the other way round.</p>
-      <p class="soft">Your prompts, links and cover pictures sync. The videos themselves are not uploaded to your account. You can also use Reel Lens without one.</p></div>
-    <div>
-      <form id="join" hidden>
-        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-        <label><span>Password <small>(8 characters or more)</small></span><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
-        <p class="bad" role="alert"></p>
-        <div class="row"><button class="solid">Create account</button><a href="account.html">I have an account</a></div>
-        <p class="soft">What is stored is on the <a href="privacy.html">privacy page</a>.</p>
-      </form>
-      <div id="sent" class="stack" tabindex="-1" hidden><h3>Check your email</h3><p>We sent a link to <b id="sentTo"></b>. Open it to finish, then sign in to the app with the same email and password.</p><p class="soft">Nothing there? Look in spam. If you already have an account, <a href="account.html">sign in</a> instead.</p></div>
-      <p id="soon" hidden>Accounts are not open yet. The app works without one.</p>
-    </div>
-  </section></div>
-
-  <section class="wrap band stack" id="download">
+  <div class="sunny"><section class="wrap band stack" id="download">
     <h2>Download Reel Lens</h2>
     <div class="gets">
       <div><h3>Android</h3><p>Share straight from Instagram or YouTube. Needs Android 9 or newer.</p><a class="button solid" id="apk" href="#">Download for Android</a>
@@ -63,7 +46,7 @@
       <div><h3>Windows</h3><p>Paste links or drop in video files. It also makes storyboards and PDFs.</p><a class="button" id="windows" href="#">Download for Windows</a>
         <p class="soft">For Windows 10 or newer. Install <a href="https://www.python.org/downloads/" rel="noreferrer">Python 3.11</a> and <a href="https://ffmpeg.org/download.html" rel="noreferrer">ffmpeg</a> first, unzip, then open start.bat.</p></div>
     </div>
-  </section>
+  </section></div>
 </main>
 <footer class="wrap soft"><p>Reel Lens is independent and not connected with Instagram, YouTube or Google.</p><a href="privacy.html">Privacy</a></footer>
 </html>

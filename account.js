@@ -1,45 +1,54 @@
 import {ready, account, signIn, signOut, forgot, newPassword, deleteAccount, videos, removeVideo, written, fromEmail, onSubmit, Problem} from "./cloud.js";
+import {glow, odometer, stagger, genie, finder, copyButton, tile, clock} from "./ui/motion.js";
 const $ = id => document.getElementById(id);
-const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const time = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const views = ["signIn", "forgot", "renew", "home", "soon"];
 const go = view => { for (const v of views) $(v).hidden = v !== view; $("say").textContent = ""; document.querySelector(`#${view} input`)?.focus(); };
-let current;
+let current, tiles = [];
 
 async function home() {
   go("home");
   $("who").textContent = account().email || "";
-  $("state").textContent = "Loading your videos.";
+  $("state").textContent = "Loading your reels.";
+  glow(true);
   try {
     const all = await videos();
-    $("state").textContent = all.length ? "" : "Nothing here yet. Sign in to Reel Lens on your phone or computer with this account, and your videos appear here.";
-    $("videos").replaceChildren(...all.map(v => make("button", {className: "video", onclick: () => show(v)},
-      v.cover ? make("img", {src: `data:image/jpeg;base64,${v.cover}`, alt: ""}) : make("i"),
-      make("b", {textContent: v.title || "Untitled video"}),
-      make("span", {textContent: [time(v.duration), v.author].filter(Boolean).join("  ")}),
-      ...(v.note ? [make("em", {textContent: v.note})] : []))));
+    $("state").textContent = all.length ? "" : "Nothing here yet. Sign in to Reel Lens on your phone or computer with this account, and your reels appear here.";
+    tiles = all.map(v => {
+      const e = tile({title: v.title || "Untitled video", time: clock(v.duration), by: v.author, note: v.note, cover: v.cover ? `data:image/jpeg;base64,${v.cover}` : ""});
+      e.onclick = () => show(v, e);
+      e.words = `${v.title} ${v.author} ${v.note}`.toLowerCase();
+      return e;
+    });
+    $("videos").replaceChildren(...tiles);
+    $("find").hidden = !all.length;
+    odometer($("count"), all.length);
+    stagger(tiles);
   } catch (e) {
     if (e.signedOut) go("signIn");
-    (e.signedOut ? $("say") : $("state")).textContent = e instanceof Problem ? e.message : "Your videos could not be loaded. Refresh the page to try again.";
+    (e.signedOut ? $("say") : $("state")).textContent = e instanceof Problem ? e.message : "Your reels could not be loaded. Refresh the page to try again.";
   }
+  glow(false);
 }
-function show(v) {
-  current = v;
+function show(v, from) {
+  current = {...v, from};
   $("dTitle").textContent = v.title || "Untitled video";
-  $("dMeta").textContent = [time(v.duration), v.author].filter(Boolean).join("  ");
+  $("dMeta").textContent = [clock(v.duration), v.author].filter(Boolean).join("  ");
   $("text").textContent = written(v);
   $("watch").hidden = !/^https?:\/\//.test(v.source);
   $("watch").href = $("watch").hidden ? "" : v.source;
-  $("copy").textContent = "Copy prompt";
   $("detailBad").textContent = "";
   $("detail").showModal();
 }
-$("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText($("text").textContent); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy prompt", 2500); }
-  catch { getSelection().selectAllChildren($("text")); }
-};
-$("close").onclick = () => $("detail").close();
-$("detail").onclick = e => { if (e.target === $("detail")) $("detail").close(); };
+copyButton($("copy"), "Copy prompt", () => $("text").textContent);
+finder($("find"), "Search your reels", words => {
+  const shown = tiles.filter(e => { e.hidden = !words.split(/\s+/).every(w => e.words.includes(w)); return !e.hidden; });
+  odometer($("count"), shown.length);
+  $("state").textContent = shown.length ? "" : "No reels match that.";
+});
+const away = () => $("detail").open && genie($("detail"), current.from.firstChild);
+$("close").onclick = away;
+$("detail").oncancel = e => { e.preventDefault(); away(); };
+$("detail").onclick = e => { if (e.target === $("detail")) away(); };
 $("remove").onclick = async () => {
   if (!confirm("Remove this video from your account and your other devices? The computer that made it keeps its own copy.")) return;
   try { await removeVideo(current.id); $("detail").close(); home(); } catch (e) { $("detailBad").textContent = e.message; }
